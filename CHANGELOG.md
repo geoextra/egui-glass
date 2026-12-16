@@ -7,6 +7,13 @@
 - Evaluate the corner curve only near the corners' edges, and the shadow only outside the glass.
   Large surfaces shade considerably faster; the rendered pixels are unchanged.
 
+### Fixes
+
+- `LiveBackdrop` blends its off-screen copy in the same colour space as the app's surface. It always
+  blended in linear space, so on the non-sRGB surfaces egui prefers, antialiased text and translucent
+  shapes looked lighter or bolder behind glass than next to it. This also removes egui-wgpu's
+  "linear framebuffer" warning on those surfaces.
+
 ## 0.2.0 - 2026-11-06
 
 ### Compatibility
