@@ -7,7 +7,7 @@ This guide adds topic-specific details. See the [reference](reference.md) for th
 
 ## 1. Requirements
 
-- `eframe` 0.37 with the **wgpu** feature (`renderer: eframe::Renderer::Wgpu`). The glow backend
+- `eframe` 0.38 with the **wgpu** feature (`renderer: eframe::Renderer::Wgpu`). The glow backend
   is not supported.
 - Rust 1.95 or newer.
 

@@ -24,7 +24,7 @@ works, its limits, the demo, packaging and publishing. For the short version see
 |---|---|---|
 | `init(render_state: &RenderState, msaa_samples: u32)` | once | Compiles the glass pipeline and installs shared GPU resources into egui-wgpu's callback resources. `msaa_samples` must match `NativeOptions::multisampling` (pass 1 when that is 0). |
 
-Requirements: Rust 1.95+, `eframe`/`egui-wgpu` 0.37, wgpu 30. Backends: Metal, Vulkan, DX12
+Requirements: Rust 1.95+, `eframe`/`egui-wgpu` 0.38, wgpu 30. Backends: Metal, Vulkan, DX12
 (selected by the host's wgpu configuration). These are backend options, not a claim of runtime
 verification on every device. The glow backend is not supported because the effect is a wgpu paint
 callback.
