@@ -147,11 +147,12 @@ impl Drop for TextureRegistration {
 }
 
 fn validate_image(image: &ColorImage, limit: u32) -> Result<(), GlassError> {
-    if image.size.contains(&0) || image.size[0].checked_mul(image.size[1]) != Some(image.pixels.len()) {
-        return Err(GlassError::InvalidImage { size: image.size, pixels: image.pixels.len() });
+    let (size, pixels) = (image.resolution(), image.pixels().len());
+    if size.contains(&0) || size[0].checked_mul(size[1]) != Some(pixels) {
+        return Err(GlassError::InvalidImage { size, pixels });
     }
-    if image.size.iter().any(|&side| side > limit as usize) {
-        return Err(GlassError::ImageTooLarge { size: image.size, limit });
+    if size.iter().any(|&side| side > limit as usize) {
+        return Err(GlassError::ImageTooLarge { size, limit });
     }
     Ok(())
 }
@@ -161,10 +162,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn image_validation_rejects_empty_mismatched_overflowing_and_oversized_images() {
-        for size in [[0, 1], [2, 2], [usize::MAX, 2]] {
-            let mut image = egui::ColorImage::filled([1, 1], egui::Color32::WHITE);
-            image.size = size;
+    fn image_validation_rejects_empty_and_oversized_images() {
+        for size in [[0, 0], [0, 1], [1, 0]] {
+            let image = egui::ColorImage::filled(size, egui::Color32::WHITE);
             assert!(matches!(validate_image(&image, 8192), Err(GlassError::InvalidImage { .. })));
         }
         let image = egui::ColorImage::filled([16, 8], egui::Color32::WHITE);

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Compatibility
+
+- Require egui, eframe and egui-wgpu 0.38. Apps on egui 0.37 should stay on 0.2.0.
+
 ## 0.2.0 - 2026-11-06
 
 ### Compatibility

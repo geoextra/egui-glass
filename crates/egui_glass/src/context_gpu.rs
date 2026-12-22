@@ -28,8 +28,7 @@ fn managed_setup_rejects_duplicates_and_preserves_backdrop_on_error() {
     let glass = GlassContext::new(&ctx, &rs, 0).unwrap();
     let id = glass.set_backdrop(&ColorImage::filled([4, 4], Color32::RED)).unwrap();
     assert!(matches!(GlassContext::new(&ctx, &rs, 1), Err(GlassError::AlreadyInitialized)));
-    let mut invalid = ColorImage::filled([1, 1], Color32::WHITE);
-    invalid.size = [2, 2];
+    let invalid = ColorImage::filled([0, 1], Color32::WHITE);
     assert!(matches!(glass.set_backdrop(&invalid), Err(GlassError::InvalidImage { .. })));
     assert_eq!(crate::backdrop::backdrop_state(&ctx).unwrap().texture, id);
     assert!(rs.renderer.read().texture(&id).is_some());

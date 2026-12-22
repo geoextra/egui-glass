@@ -41,7 +41,7 @@ pub fn backdrop_rect(ctx: &Context) -> Option<Rect> {
 /// Panics if [`crate::init`] has not been called. Invalid images or dimensions
 /// exceeding the GPU's limits can produce wgpu validation errors.
 pub fn set_backdrop(ctx: &Context, render_state: &RenderState, image: &ColorImage) -> TextureId {
-    let [w, h] = [image.size[0].max(1) as u32, image.size[1].max(1) as u32];
+    let [w, h] = [image.width().max(1) as u32, image.height().max(1) as u32];
     let mut renderer = render_state.renderer.write();
     let mipgen = renderer
         .callback_resources
@@ -49,7 +49,7 @@ pub fn set_backdrop(ctx: &Context, render_state: &RenderState, image: &ColorImag
         .map(|g| g.mipgen.clone())
         .expect("egui_glass::init must be called before set_backdrop");
     let pyramid = mipgen.create(&render_state.device, w, h, wgpu::TextureUsages::COPY_DST);
-    let pixels: Vec<u8> = if image.pixels.is_empty() { vec![0; 4] } else { image.pixels.iter().flat_map(|c| c.to_array()).collect() };
+    let pixels: Vec<u8> = if image.pixels().is_empty() { vec![0; 4] } else { image.pixels().iter().flat_map(|c| c.to_array()).collect() };
     render_state.queue.write_texture(
         wgpu::TexelCopyTextureInfo { texture: &pyramid.texture, mip_level: 0, origin: wgpu::Origin3d::ZERO, aspect: wgpu::TextureAspect::All },
         &pixels,
